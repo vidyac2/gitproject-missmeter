@@ -1,0 +1,7 @@
+{
+  "name": "messmeter",
+  "version": "1.0.0",
+  "description": "Hostel mess feedback and rating app (Firebase)",
+  "scripts": { "start": "serve ." },
+  "devDependencies": { "serve": "^14.2.3" }
+}
