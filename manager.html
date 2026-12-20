@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MessMeter · Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand" style="font-size:1.6rem">Mess<span>Meter</span></div><button class="ghost" id="logout">Log out</button></div>
+  <h1>Manager dashboard</h1>
+
+  <div class="tabs" id="tabs">
+    <button data-t="over" class="on">Overview</button>
+    <button data-t="verify">Verify</button>
+    <button data-t="kitchen">Kitchen</button>
+    <button data-t="req">Requests</button>
+    <button data-t="hol">Holidays</button>
+    <button data-t="bill">Bills</button>
+    <button data-t="disp">Disputes</button>
+  </div>
+
+  <section id="t-over">
+    <div class="stats" id="stats"></div>
+    <div class="card"><h2>Today: booked vs collected</h2><div class="chart"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h2>Food waste, last 7 days</h2><div class="chart"><canvas id="c2"></canvas></div></div>
+  </section>
+
+  <section id="t-verify" class="hide">
+    <div class="card">
+      <h2>Verify meal collection</h2>
+      <label for="vMeal">Meal</label>
+      <select id="vMeal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+      <label for="vCode">Student code</label><input id="vCode" inputmode="numeric" placeholder="6-digit code">
+      <button id="vBtn">Record meal</button>
+      <button class="ghost" id="scan" style="margin-left:6px">Scan QR</button>
+      <button class="ghost" id="stop" style="margin-left:6px">Stop</button>
+      <div id="reader"></div>
+      <div id="vMsg" class="msg"></div>
+    </div>
+    <div class="card"><h2>Collected today</h2><div id="vList" class="meta"></div></div>
+  </section>
+
+  <section id="t-kitchen" class="hide">
+    <div class="card">
+      <div class="top"><h2>How much to cook</h2>
+        <select id="kDay" style="width:auto"><option value="0">Today</option><option value="1">Tomorrow</option></select></div>
+      <div id="kitchen"></div>
+    </div>
+    <div class="card">
+      <h2>Record food waste (today)</h2>
+      <label for="wMeal">Meal</label>
+      <select id="wMeal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+      <label for="wPrep">Prepared (plates)</label><input type="number" id="wPrep" min="0">
+      <label for="wServed">Served (leave empty to use QR count)</label><input type="number" id="wServed" min="0">
+      <label for="wLeft">Leftover (plates)</label><input type="number" id="wLeft" min="0">
+      <button id="wSave">Save waste record</button>
+      <div id="wMsg" class="msg"></div>
+    </div>
+    <div class="card"><h2>Recent waste records</h2><div id="wList" class="meta"></div></div>
+  </section>
+
+  <section id="t-req" class="hide"><div class="card"><h2>Leave and emergency requests</h2><div id="reqList" class="meta"></div></div></section>
+
+  <section id="t-hol" class="hide">
+    <div class="card">
+      <h2>Add holiday or vacation day</h2>
+      <label for="hDate">Date</label><input type="date" id="hDate">
+      <label for="hTitle">Title</label><input id="hTitle" placeholder="Diwali break">
+      <button id="hAdd">Add holiday</button>
+    </div>
+    <div class="card"><h2>Holidays</h2><div id="hList" class="meta"></div></div>
+  </section>
+
+  <section id="t-bill" class="hide">
+    <div class="card"><label for="bMonth">Month</label><input type="month" id="bMonth">
+      <div id="bList" style="margin-top:12px"></div></div>
+  </section>
+
+  <section id="t-disp" class="hide"><div id="dList"></div></section>
+</main>
+<script type="module" src="manager.js"></script>
+</body>
+</html>
