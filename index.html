@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MessMeter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+ <link rel="icon"
+          type="image/png"
+          href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoyOGav30Ek2FY51Y39W7EOZvSY2yqXhdkuPQA7o6REA&s=10">
+</head>
+<body>
+<main>
+  <div class="brand">Mess<span>Meter</span></div>
+  <p class="sub">Rate today's meals. Help your mess get better.</p>
+
+  <div class="tabs">
+    <button id="tabLogin" class="on" type="button">Log in</button>
+    <button id="tabSignup"   type="button">Sign up</button>
+  </div>
+
+  <div class="card">
+    <label for="name" class="hide" id="nameLabel">Full name</label>
+    <input id="name" class="hide" autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password">
+
+    <div id="signupOnly" class="hide">
+      <label for="role">I am a</label>
+      <select id="role">
+        <option value="student">Student</option>
+        <option value="manager">Mess manager</option>
+      </select>
+      <div id="codeBox" class="hide">
+        <label for="code">Manager code</label>
+        <input id="code" type="password">
+      </div>
+    </div>
+
+    <button id="submit" type="button">Log in</button>
+    <div id="msg" class="msg" role="alert"></div>
+  </div>
+</main>
+<script type="module" src="auth.js"></script>
+</body>
+</html>
