@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MessMeter · Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand" style="font-size:1.6rem">Mess<span>Meter</span></div><button class="ghost" id="logout">Log out</button></div>
+  <h1 id="hello">Hi</h1>
+
+  <div class="tabs" id="tabs">
+    <button data-t="book" class="on">Meals</button>
+    <button data-t="qr">My QR</button>
+    <button data-t="leave">Leave</button>
+    <button data-t="bill">Bill</button>
+    <button data-t="issue">Issues</button>
+  </div>
+
+  <section id="t-book">
+    <div class="card">
+      <div class="top"><h2 id="dayLabel">Today</h2>
+        <div><button class="ghost on" id="dToday">Today</button> <button class="ghost" id="dTom">Tomorrow</button></div></div>
+      <div id="note" class="meta"></div>
+      <div id="meals"></div>
+    </div>
+    <div class="card"><h2>Upcoming holidays</h2><div id="hol" class="meta"></div></div>
+  </section>
+
+  <section id="t-qr" class="hide">
+    <div class="card" style="text-align:center">
+      <h2>Show this at the mess counter</h2>
+      <div id="qr"></div>
+      <p>Your code: <b id="code"></b></p>
+    </div>
+    <div class="card"><h2>Collected today</h2><div id="today" class="meta"></div></div>
+  </section>
+
+  <section id="t-leave" class="hide">
+    <div class="card">
+      <h2>Request leave</h2>
+      <label for="from">From</label><input type="date" id="from">
+      <label for="to">To</label><input type="date" id="to">
+      <label for="reason">Reason</label><input id="reason" placeholder="Going home, festival, etc.">
+      <button id="lvSend">Send leave request</button>
+      <div id="lvMsg" class="msg"></div>
+    </div>
+    <div class="card">
+      <h2>Emergency cancel (after cutoff)</h2>
+      <p class="meta">For today's meal when the booking cutoff has passed. The manager must approve.</p>
+      <select id="emMeal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+      <label for="emReason">Reason</label><input id="emReason">
+      <button id="emSend">Request cancellation</button>
+      <div id="emMsg" class="msg"></div>
+    </div>
+    <div class="card"><h2>My requests</h2><div id="lvList" class="meta">None yet.</div></div>
+  </section>
+
+  <section id="t-bill" class="hide">
+    <div class="card">
+      <label for="month">Month</label><input type="month" id="month">
+      <h2 id="total" style="margin-top:14px"></h2>
+      <div id="billRows" class="meta"></div>
+    </div>
+  </section>
+
+  <section id="t-issue" class="hide">
+    <div class="card">
+      <h2>Report a wrong meal record</h2>
+      <label for="iDate">Date</label><input type="date" id="iDate">
+      <label for="iMeal">Meal</label>
+      <select id="iMeal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+      <label for="iMsg">What is wrong?</label><textarea id="iMsg"></textarea>
+      <button id="iSend">Submit dispute</button>
+      <div id="iMsgOut" class="msg"></div>
+    </div>
+    <div class="card"><h2>My disputes</h2><div id="iList" class="meta">None yet.</div></div>
+  </section>
+</main>
+<script type="module" src="student.js"></script>
+</body>
+</html>
